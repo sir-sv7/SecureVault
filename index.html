@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure local password manager that works offline without servers">
+    <meta name="theme-color" content="#3b82f6">
+    <title>SecureVault - Local Password Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iIzRBOTBFMiIvPgo8cGF0aCBkPSJNMTYgOEMxMi42OSA4IDEwIDEwLjY5IDEwIDE0VjE2QzEwIDE3LjY2IDExLjM0IDE5IDEzIDE5SDE5QzIwLjY2IDE5IDIyIDE3LjY2IDIyIDE2VjE0QzIyIDEwLjY5IDE5LjMxIDggMTYgOFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMyAyMUMxMS4zNCAyMSAxMCAyMi4zNCAxMCAyNFYyNUMxMCAyNi42NiAxMS4zNCAyOCAxMyAyOEgxOUMyMC42NiAyOCAyMiAyNi42NiAyMiAyNVYyNEMyMiAyMi4zNCAyMC42NiAyMSAxOSAyMUgxM1oiIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9IjE2IiBjeT0iMTIiIHI9IjEiIGZpbGw9IiM0QTkwRTIiLz4KPGNpcmNsZSBjeD0iMTYiIGN5PSIyNCIgcj0iMSIgZmlsbD0iIzRBOTBFMiIvPgo8L3N2Zz4K">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Animated Background -->
+        <div class="animated-bg">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+                <div class="shape shape-5"></div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-container">
+            <!-- Navigation Header -->
+            <nav class="top-nav">
+                <div class="nav-brand">
+                    <div class="brand-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <rect width="32" height="32" rx="8" fill="url(#brandGradient)"/>
+                            <path d="M16 8C12.69 8 10 10.69 10 14V16C10 17.66 11.34 19 13 19H19C20.66 19 22 17.66 22 16V14C22 10.69 19.31 8 16 8Z" fill="white"/>
+                            <circle cx="16" cy="12" r="1" fill="#3b82f6"/>
+                            <defs>
+                                <linearGradient id="brandGradient" x1="0" y1="0" x2="32" y2="32">
+                                    <stop offset="0%" stop-color="#3b82f6"/>
+                                    <stop offset="100%" stop-color="#1e40af"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="brand-text">SecureVault</span>
+                </div>
+                <div class="nav-actions" id="nav-actions" style="display: none;">
+                    <button id="lock-btn" class="nav-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <circle cx="12" cy="16" r="1"></circle>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        <span>Lock</span>
+                    </button>
+                </div>
+            </nav>
+        
+            <!-- First Time Setup -->
+            <div id="setup-section" class="content-section">
+                <div class="welcome-card">
+                    <div class="welcome-header">
+                        <div class="welcome-icon">
+                            <div class="icon-circle">
+                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                    <path d="M24 8C18.48 8 14 12.48 14 18V22C14 25.31 16.69 28 20 28H28C31.31 28 34 25.31 34 22V18C34 12.48 29.52 8 24 8Z" fill="url(#setupGradient)"/>
+                                    <circle cx="24" cy="15" r="2" fill="white"/>
+                                    <defs>
+                                        <linearGradient id="setupGradient" x1="0" y1="0" x2="48" y2="48">
+                                            <stop offset="0%" stop-color="#3b82f6"/>
+                                            <stop offset="100%" stop-color="#1e40af"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <h2 class="welcome-title">Welcome to SecureVault</h2>
+                        <p class="welcome-subtitle">Create your master password to get started</p>
+                    </div>
+                    <form id="setup-form" class="modern-form">
+                        <div class="form-row">
+                            <div class="input-field">
+                                <label for="setup-password">Master Password</label>
+                                <div class="input-wrapper">
+                                    <input type="password" id="setup-password" required placeholder="Create a strong password">
+                                    <button type="button" class="input-action" onclick="togglePasswordVisibility('setup-password')">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-field">
+                                <label for="confirm-password">Confirm Password</label>
+                                <div class="input-wrapper">
+                                    <input type="password" id="confirm-password" required placeholder="Confirm your password">
+                                    <button type="button" class="input-action" onclick="togglePasswordVisibility('confirm-password')">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="requirements-card">
+                            <h4>Password Requirements</h4>
+                            <div class="requirements-grid">
+                                <div class="requirement" id="req-length">
+                                    <span class="req-icon">✓</span>
+                                    <span>12+ characters</span>
+                                </div>
+                                <div class="requirement" id="req-uppercase">
+                                    <span class="req-icon">✓</span>
+                                    <span>Uppercase letter</span>
+                                </div>
+                                <div class="requirement" id="req-lowercase">
+                                    <span class="req-icon">✓</span>
+                                    <span>Lowercase letter</span>
+                                </div>
+                                <div class="requirement" id="req-number">
+                                    <span class="req-icon">✓</span>
+                                    <span>Number</span>
+                                </div>
+                                <div class="requirement" id="req-special">
+                                    <span class="req-icon">✓</span>
+                                    <span>Special character</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" id="setup-btn" class="primary-button" disabled>
+                            <span>Create Secure Vault</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14m-7-7l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Unlock Section -->
+            <div id="unlock-section" class="content-section hidden">
+                <div class="unlock-card">
+                    <div class="unlock-header">
+                        <div class="unlock-icon">
+                            <div class="icon-circle unlock-circle">
+                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                    <path d="M24 12C19.03 12 15 16.03 15 21V24C15 26.21 16.79 28 19 28H29C31.21 28 33 26.21 33 24V21C33 16.03 28.97 12 24 12Z" fill="url(#unlockGradient)"/>
+                                    <circle cx="24" cy="18" r="2" fill="white"/>
+                                    <defs>
+                                        <linearGradient id="unlockGradient" x1="0" y1="0" x2="48" y2="48">
+                                            <stop offset="0%" stop-color="#3b82f6"/>
+                                            <stop offset="100%" stop-color="#1e40af"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <h2 class="unlock-title">Welcome Back</h2>
+                        <p class="unlock-subtitle">Enter your master password to continue</p>
+                    </div>
+                    <form id="unlock-form" class="modern-form">
+                        <div class="form-row">
+                            <div class="input-field">
+                                <label for="master-password">Master Password</label>
+                                <div class="input-wrapper">
+                                    <input type="password" id="master-password" required placeholder="Enter your password">
+                                    <button type="button" class="input-action" onclick="togglePasswordVisibility('master-password')">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="primary-button">
+                            <span>Unlock Vault</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 1l3 3-3 3m0-6v6m6 0h-6"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Main Application Section -->
+            <div id="main-section" class="content-section hidden">
+                <div class="dashboard">
+                    <div class="dashboard-header">
+                        <div class="dashboard-title">
+                            <h2>Your Secure Vault</h2>
+                            <p class="dashboard-subtitle">Manage your passwords securely</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-navigation">
+                        <div class="tab-nav-container">
+                            <button class="nav-tab active" onclick="showTab('add')" data-tab="add">
+                                <div class="tab-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                </div>
+                                <div class="tab-content">
+                                    <span class="tab-title">Add Entry</span>
+                                    <span class="tab-desc">Create new password</span>
+                                </div>
+                            </button>
+                            <button class="nav-tab" onclick="showTab('view')" data-tab="view">
+                                <div class="tab-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-4"></path>
+                                        <polyline points="9,11 12,14 15,11"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="tab-content">
+                                    <span class="tab-title">View Passwords</span>
+                                    <span class="tab-desc">Manage saved entries</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Add New Entry Tab -->
+                    <div id="add-tab" class="tab-panel active">
+                        <div class="entry-form-card">
+                            <div class="form-header">
+                                <h3>Add New Entry</h3>
+                                <p>Create a new password entry for your vault</p>
+                            </div>
+                            <form id="password-form" class="entry-form">
+                                <div class="form-grid">
+                                    <div class="form-row">
+                                        <div class="input-field">
+                                            <label for="entry-name">Service Name</label>
+                                            <div class="input-wrapper">
+                                                <input type="text" id="entry-name" required placeholder="e.g., Facebook, Gmail, Netflix">
+                                                <div class="input-icon">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M21 16V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"></path>
+                                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="input-field">
+                                            <label for="username">Username/Email</label>
+                                            <div class="input-wrapper">
+                                                <input type="text" id="username" required placeholder="Enter username or email">
+                                                <div class="input-icon">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                                        <circle cx="12" cy="7" r="4"></circle>
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="input-field">
+                                            <label for="password">Password</label>
+                                            <div class="input-wrapper">
+                                                <input type="password" id="password" required placeholder="Enter password">
+                                                <button type="button" class="input-action" onclick="togglePasswordVisibility('password')">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                        <circle cx="12" cy="12" r="3"></circle>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row full-width">
+                                        <div class="input-field">
+                                            <label for="description">Notes (Optional)</label>
+                                            <div class="input-wrapper">
+                                                <textarea id="description" rows="3" placeholder="Additional notes or information..."></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" class="generate-btn" onclick="generateSecurePassword()">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                            <path d="M2 17l10 5 10-5"></path>
+                                            <path d="M2 12l10 5 10-5"></path>
+                                        </svg>
+                                        <span>Generate Strong Password</span>
+                                        <div class="btn-shine"></div>
+                                    </button>
+                                    
+
+                                    <button type="submit" class="primary-button">
+                                        <span>Save Entry</span>
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                            <polyline points="17,21 17,13 7,13 7,21"></polyline>
+                                            <polyline points="7,3 7,8 15,8"></polyline>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- View Passwords Tab -->
+                    <div id="view-tab" class="tab-panel">
+                        <div class="passwords-section">
+                            <div class="passwords-header">
+                                <div class="header-content">
+                                    <h3>Saved Passwords</h3>
+                                    <p>Manage and organize your password entries</p>
+                                </div>
+                                <div class="header-actions">
+                                    <button id="export-btn" class="action-button">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="7,10 12,15 17,10"></polyline>
+                                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                                        </svg>
+                                        <span>Export</span>
+                                    </button>
+                                    <button id="import-btn" class="action-button">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17,8 12,3 7,8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                        <span>Import</span>
+                                    </button>
+                                    <input type="file" id="import-file" accept=".json" style="display: none;">
+                                </div>
+                            </div>
+                            <div id="passwords-list" class="passwords-grid"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Messages -->
+        <div id="message" class="message hidden"></div>
+    </div>
+
+    <!-- Message Container -->
+    <div id="message-container" class="message-container"></div>
+    
+    <!-- Scripts -->
+    <script src="js/crypto.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

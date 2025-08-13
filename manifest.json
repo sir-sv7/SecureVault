@@ -1,0 +1,27 @@
+{
+  "name": "SecureVault - Local Password Manager",
+  "short_name": "SecureVault",
+  "description": "A secure, fully local password manager with strong encryption",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#3b82f6",
+    "theme_color": "#3b82f6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xXzEpIi8+CjxwYXRoIGQ9Ik05NiA0OEM3NC4zNCA0OCA1NyA2NS4zNCA1NyA4N1Y5NkM1NyAxMDUuOTQgNjUuMDYgMTE0IDc1IDExNEgxMTdDMTI2Ljk0IDExNCAxMzUgMTA1Ljk0IDEzNSA5NlY4N0MxMzUgNjUuMzQgMTE3LjY2IDQ4IDk2IDQ4WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTc1IDEyNkM2NS4wNiAxMjYgNTcgMTM0LjA2IDU3IDE0NFYxNTNDNTcgMTYyLjk0IDY1LjA2IDE3MSA3NSAxNzFIMTE3QzEyNi45NCAxNzEgMTM1IDE2Mi45NCAxMzUgMTUzVjE0NEMxMzUgMTM0LjA2IDEyNi45NCAxMjYgMTE3IDEyNkg3NVoiIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9Ijk2IiBjeT0iNzIiIHI9IjYiIGZpbGw9IiM2NjdlZWEiLz4KPGNpcmNsZSBjeD0iOTYiIGN5PSIxNDgiIHI9IjYiIGZpbGw9IiM2NjdlZWEiLz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZGllbnQwX2xpbmVhcl8xXzEiIHgxPSIwIiB5MT0iMCIgeDI9IjE5MiIgeTI9IjE5MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjNjY3ZWVhIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzc2NGJhMiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iNjQiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xXzEpIi8+CjxwYXRoIGQ9Ik0yNTYgMTI4QzE5OC45MSAxMjggMTUyIDE3NC45MSAxNTIgMjMyVjI1NkMxNTIgMjgzLjA2IDE3NC45NCAzMDYgMjAyIDMwNkgzMTBDMzM3LjA2IDMwNiAzNjAgMjgzLjA2IDM2MCAyNTZWMjMyQzM2MCAxNzQuOTEgMzEzLjA5IDEyOCAyNTYgMTI4WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTIwMiAzMzZDMTc0Ljk0IDMzNiAxNTIgMzU4Ljk0IDE1MiAzODZWNDA5QzE1MiA0MzYuMDYgMTc0Ljk0IDQ1OSAyMDIgNDU5SDMxMEMzMzcuMDYgNDU5IDM2MCA0MzYuMDYgMzYwIDQwOVYzODZDMzYwIDM1OC45NCAzMzcuMDYgMzM2IDMxMCAzMzZIMjAyWiIgZmlsbD0id2hpdGUiLz4KPGNpcmNsZSBjeD0iMjU2IiBjeT0iMTkyIiByPSIxNiIgZmlsbD0iIzY2N2VlYSIvPgo8Y2lyY2xlIGN4PSIyNTYiIGN5PSIzOTciIHI9IjE2IiBmaWxsPSIjNjY3ZWVhIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMV8xIiB4MT0iMCIgeTE9IjAiIHgyPSI1MTIiIHkyPSI1MTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzY2N2VlYSIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3NjRiYTIiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "utilities"],
+  "lang": "en",
+  "dir": "ltr"
+}
